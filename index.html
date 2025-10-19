@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aivilization HTML 版</title>
+  <meta name="description" content="一个无需后端的极简 Aivilization（AI 小社会）HTML 版模拟器" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>🧪 Aivilization · HTML 版</h1>
+    <p class="subtitle">参考 Aivilization 思路，用纯前端模拟多个“智能体”在网格世界里的交互。</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls">
+      <h2>控制台</h2>
+      <div class="control-grid">
+        <label>
+          <span>网格大小 (NxN)</span>
+          <input id="gridSize" type="number" min="6" max="32" step="1" value="12" />
+        </label>
+        <label>
+          <span>智能体数量</span>
+          <input id="agentCount" type="number" min="2" max="64" step="1" value="12" />
+        </label>
+        <label>
+          <span>Tick 间隔 (ms)</span>
+          <input id="tickMs" type="number" min="200" max="5000" step="100" value="1200" />
+        </label>
+        <label class="checkbox">
+          <input id="showTrails" type="checkbox" checked />
+          <span>显示移动轨迹</span>
+        </label>
+      </div>
+
+      <div class="buttons">
+        <button id="startBtn" class="primary">开始</button>
+        <button id="pauseBtn">暂停</button>
+        <button id="resetBtn">重置</button>
+        <button id="exportBtn">导出对话</button>
+      </div>
+
+      <p id="status" class="status">准备就绪</p>
+    </section>
+
+    <section class="panel world">
+      <h2>世界</h2>
+      <div id="grid" class="grid" aria-label="文明网格"></div>
+    </section>
+
+    <section class="panel log">
+      <h2>事件与对话</h2>
+      <div id="log" class="log-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>无需后端 · 本地运行 · 可二次开发</span>
+    <a href="#" id="aboutLink">关于</a>
+  </footer>
+
+  <dialog id="aboutDialog">
+    <h3>关于 Aivilization HTML 版</h3>
+    <p>
+      这是一个零依赖、纯 HTML/CSS/JS 的小实验，灵感来自「Aivilization / AI 小社会」的概念：多个带有身份与记忆的“智能体”在一个网格世界中移动、交流、协作。
+      本实现不依赖云端大模型，而是用轻量规则与随机性，生成近似的“社会噪声”。适合前端快速演示与教学。
+    </p>
+    <p>
+      你可以自由修改角色、事件模板或视觉风格，做出自己的世界观。
+    </p>
+    <form method="dialog">
+      <button class="primary">好的</button>
+    </form>
+  </dialog>
+
+  <script src="./script.js"></script>
+</body>
+</html>
